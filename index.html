@@ -15,6 +15,9 @@
   .sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   .chat-input{padding-bottom:12px}
 }
+/* Keep navigation clear of the upper device area and give the desktop preview breathing room. */
+@media (pointer:coarse){.phone{padding-top:max(44px, env(safe-area-inset-top, 0px))}.phone[data-screen="wallet"]{background:#e0e0eb}}
+@media (hover:hover) and (pointer:fine){.phone{margin:40px auto 0;height:min(844px, calc(100dvh - 80px));min-height:0}}
 </style></head><body><main class="phone" id="app"></main><script>
 const A='assets/'; const H='3483-73708-', V='3483-73740-', D='3516-74567-', S='3516-75082-'; const asset=(prefix,name,ext='svg')=>name.startsWith('blob:')?name:A+prefix+name+'.'+ext; const icon=(p,n)=>`<img class="icon" src="${asset(p,n)}" alt="">`; const avatars=['imgChatGpt320261257581','imgChatGpt320261258471','imgChatGpt320261257151','imgChatGpt320261259171','imgChatGpt320261256281','imgChatGpt320261258471','imgChatGpt320261255471','imgFinal1Recovered3']; let selected=+(localStorage.avatar||0),draft=selected,screen='wallet',previous='home',modal=false,docTab=0,messages=[]; const app=document.querySelector('#app');
 const status=()=>`<div class="status"><span class="status-time">${new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit"}).format(new Date())}</span></div>`; const nav=(title,right='',back='home')=>`${status()}<div class="nav"><button onclick="go('${back}')" aria-label="Назад">${icon(H,'img24StrokeChevronLeftMedium')}</button><span class="nav-title">${title}</span>${right==='logout'?`<button onclick="logout()" aria-label="Выйти">${icon(H,'img24StrokeLogOut')}</button>`:right==='close'?`<button onclick="go('home')" aria-label="Закрыть" style="font-size:28px">×</button>`:'<span style="width:32px"></span>'}</div>`; const face=(idx,cls='')=>`<div class="avatar ${cls}"><img src="${asset(V,avatars[idx],'png')}" alt="Аватар"></div>`; const indicator='<div class="indicator"></div>';
